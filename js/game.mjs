@@ -1,4 +1,4 @@
-import {ROUND_MS, REVEAL_MS, PENALTY_MS, evaluate, randomBit, randomGate, spiral, formatTime, gateMarkup} from './game-core.mjs';
+import {GATES, ROUND_MS, REVEAL_MS, PENALTY_MS, evaluate, randomBit, randomGate, spiral, formatTime, gateMarkup} from './game-core.mjs';
 const $=id=>document.getElementById(id);
 const ui={level:$('level'),timer:$('timer'),score:$('score'),viewport:$('viewport'),board:$('board'),intro:$('intro'),a:$('input-a'),b:$('input-b'),gate:$('prompt-gate'),gateName:$('gate-name'),output:$('prompt-output'),feedback:$('feedback'),live:$('live'),keys:[$('key0'),$('key1')],actions:$('round-actions'),start:$('start'),retry:$('retry'),sound:$('sound')};
 let phase='idle', level=1, score=0, solved=0, deadline=0, frame=0, task=0, generation=0;
@@ -33,11 +33,24 @@ function addCell(value,type,pos){expandIfNeeded(pos);const el=document.createEle
 function clearPrompt(){ui.a.textContent='–';ui.b.textContent='–';ui.gate.textContent='–';ui.gateName.textContent='\u00a0';ui.output.textContent='?';ui.output.className='prompt-output';}
 function nextQuestion(){if(!inTime())return;phase='revealing';lock(true);clearPrompt();ui.a.textContent=a;setFeedback('');b=randomBit();gate=randomGate(level);schedule(()=>{addCell(b,'input',path.next());ui.b.textContent=b;schedule(()=>{addCell(gate,'gate',path.next());ui.gate.innerHTML=gateMarkup(gate);ui.gateName.textContent=gate;schedule(()=>{outputCell=addCell(null,'pending',path.next());phase='answer';lock(false);setFeedback('Choose 0 or 1.',false,`${a} ${gate} ${b} — choose 0 or 1.`);});});});}
 function begin(nextLevel){clearTimeout(task);cancelAnimationFrame(frame);generation++;level=nextLevel;score=0;solved=0;phase='revealing';path=spiral();outputCell=undefined;bounds={minX:0,maxX:0,minY:0,maxY:0};radius=10;cellSize=parseFloat(getComputedStyle(ui.board).getPropertyValue('--cell'))||32;ui.board.replaceChildren();ui.intro.hidden=true;setBoardSize();centerBoard();ui.level.textContent=level;refreshScore();clearPrompt();ui.actions.hidden=true;ui.retry.hidden=true;lock(true);unlockAudio();deadline=performance.now()+ROUND_MS;refreshClock(ROUND_MS);a=randomBit();addCell(a,'seed',path.current());ui.a.textContent=a;sound('start');track('round_start');nextQuestion();frame=requestAnimationFrame(tick);}
-function answer(value){if(phase!=='answer'||!inTime())return;lock(true);if(value===evaluate(gate,a,b)){outputCell.textContent=value;outputCell.classList.remove('pending');outputCell.classList.add('correct');outputCell.dataset.type='output';ui.output.textContent=value;ui.output.classList.add('correct');score++;solved++;refreshScore();sound('correct');a=value;phase='revealing';schedule(nextQuestion,REVEAL_MS);}else{phase='penalty';outputCell.textContent=value;outputCell.classList.add('wrong');ui.output.textContent=value;ui.output.classList.add('wrong');setFeedback('Try again',true);sound('wrong');schedule(()=>{outputCell.textContent='';outputCell.classList.remove('wrong');ui.output.textContent='?';ui.output.classList.remove('wrong');phase='answer';lock(false);setFeedback('Choose 0 or 1.',false,`${a} ${gate} ${b} — choose 0 or 1.`);},PENALTY_MS);}}
+function answer(value){if(logicDialog.open||phase!=='answer'||!inTime())return;lock(true);if(value===evaluate(gate,a,b)){outputCell.textContent=value;outputCell.classList.remove('pending');outputCell.classList.add('correct');outputCell.dataset.type='output';ui.output.textContent=value;ui.output.classList.add('correct');score++;solved++;refreshScore();sound('correct');a=value;phase='revealing';schedule(nextQuestion,REVEAL_MS);}else{phase='penalty';outputCell.textContent=value;outputCell.classList.add('wrong');ui.output.textContent=value;ui.output.classList.add('wrong');setFeedback('Try again',true);sound('wrong');schedule(()=>{outputCell.textContent='';outputCell.classList.remove('wrong');ui.output.textContent='?';ui.output.classList.remove('wrong');phase='answer';lock(false);setFeedback('Choose 0 or 1.',false,`${a} ${gate} ${b} — choose 0 or 1.`);},PENALTY_MS);}}
 function finish(){if(phase==='finished')return;phase='finished';generation++;clearTimeout(task);cancelAnimationFrame(frame);refreshClock(0);lock(true);if(outputCell?.classList.contains('wrong')){outputCell.textContent='';outputCell.classList.remove('wrong');ui.output.textContent='?';ui.output.classList.remove('wrong');}setFeedback('Time’s up!');ui.start.textContent='Next level';ui.actions.hidden=false;ui.retry.hidden=false;sound('finish');track('round_complete');}
 ui.keys.forEach((key,i)=>key.addEventListener('click',()=>{unlockAudio();answer(i);}));
 ui.start.addEventListener('click',()=>begin(phase==='finished'?level+1:level));ui.retry.addEventListener('click',()=>begin(level));
-document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!['0','1'].includes(e.key)||document.querySelector('.bf-consent-backdrop')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(['answer','penalty','revealing'].includes(phase)){e.preventDefault();unlockAudio();answer(Number(e.key));}});
+document.addEventListener('keydown',e=>{if(logicDialog.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!['0','1'].includes(e.key)||document.querySelector('.bf-consent-backdrop')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(['answer','penalty','revealing'].includes(phase)){e.preventDefault();unlockAudio();answer(Number(e.key));}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&['revealing','answer','penalty'].includes(phase)&&timeLeft()<=0)finish();});
 window.addEventListener('resize',()=>{if(phase==='idle')centerBoard();else follow(lastPosition);});
 setBoardSize();centerBoard();
+
+// Reference only: no pause, score change or additional analytics.
+const logicDialog=$('logic-dialog'), logicInfo=$('logic-info');
+const logicHead=$('logic-head'), logicBody=$('logic-body');
+logicHead.innerHTML='<tr><th scope="col">A B</th>'+GATES.map(name=>`<th scope="col"><span class="reference-symbol">${gateMarkup(name)}</span>${name}</th>`).join('')+'</tr>';
+for(const [a,b] of [[0,0],[0,1],[1,0],[1,1]]){
+  const row=document.createElement('tr');
+  row.innerHTML=`<th scope="row">${a} ${b}</th>`+GATES.map(name=>`<td>${evaluate(name,a,b)}</td>`).join('');
+  logicBody.append(row);
+}
+logicInfo.addEventListener('click',()=>{if(!logicDialog.open)logicDialog.showModal();});
+$('logic-close').addEventListener('click',()=>logicDialog.close());
+logicDialog.addEventListener('close',()=>logicInfo.focus({preventScroll:true}));

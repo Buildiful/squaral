@@ -8,12 +8,14 @@
   <title>Privacy | Squaral by Buildiful®</title>
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <script src="./js/theme.js?v=1.0.1"></script>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./js/buildiful-analytics.js"
     data-measurement-id="G-TG14RBXLTF"
     data-tool-name="Squaral"
     data-privacy-url="./privacy.html"
     data-privacy-page="true"></script>
+  <link rel="stylesheet" href="./theme.css?v=1.0.1">
 </head>
 <body>
 <div class="page">
@@ -21,13 +23,17 @@
     <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website"><img src="./assets/buildiful-logo-white.png" alt="Buildiful®"></a>
     <span class="divider" aria-hidden="true"></span>
     <a class="tool-name" href="https://buildiful.github.io/squaral/">Squaral</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.7 8.7 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
   </div></header>
   <main class="main privacy-main">
     <p><a href="./">Back to tool</a></p>
     <h1>Privacy</h1>
-    <p><strong>Last updated: November 29, 2026</strong></p>
+    <p><strong>Last updated: November 30, 2026</strong></p>
     <h2>Gameplay</h2>
-    <p>Squaral runs in your browser. Answers, scores and round progress are held in memory and are not uploaded or saved between visits. The sound preference is stored locally when browser storage is available. Sounds are generated on your device. No account is required.</p>
+    <p>Squaral runs in your browser. Answers, scores and round progress are held in memory and are not uploaded or saved between visits. Sound and appearance preferences are stored locally when browser storage is available. The theme selection is not sent as an analytics event. Sounds are generated on your device. No account is required.</p>
     <h2>Basic website analytics</h2>
     <p>On the official Buildiful GitHub Pages site, we use Google Analytics 4 to measure page visits and selected basic tool actions (round starts and finishes) so we can improve the tool. We do not intentionally submit answers, scores, levels, or query parameters as custom analytics events. Our GA4 configuration disables advertising consent, Google Signals and ad personalization in the tag; associated Google Analytics property settings must also be checked separately.</p>
     <p>When enabled, GA4 may use first-party cookies, including pseudonymous identifiers, and may process technical information about the browser and network from which an approximate location can be derived. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/11397207">GA4 cookies</a>.</p>
@@ -44,7 +50,7 @@
   </main>
   <footer class="footer"><div class="footer-inner">
     <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
-    <nav class="footer-links" aria-label="Footer"><a href="https://buildiful.github.io/">More Tools</a><a href="./privacy.html" aria-current="page">Privacy</a><span>v1.0.0</span></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="https://buildiful.github.io/">More Tools</a><a href="./privacy.html" aria-current="page">Privacy</a><span>v1.0.1</span></nav>
   </div></footer>
 </div>
 <div id="analyticsConsentRoot"></div>

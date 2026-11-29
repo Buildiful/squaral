@@ -1,0 +1,46 @@
+/* Keep the original light theme and Buildiful shell intact. */
+:root{color-scheme:light}
+.theme-toggle{margin-inline-start:auto;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:9px;border:1px solid #ffffff70;background:transparent;color:#fff;border-radius:10px;touch-action:manipulation}
+.theme-toggle[hidden]{display:none}
+.theme-toggle:hover{background:#ffffff19}
+.theme-toggle svg{width:24px;height:24px}
+.theme-toggle .theme-sun{display:none}
+:root[data-theme=dark] .theme-toggle .theme-moon{display:none}
+:root[data-theme=dark] .theme-toggle .theme-sun{display:block}
+@media(max-width:380px){.header-inner{gap:10px;padding-inline:12px}.brand img{max-width:112px;height:auto;max-height:29px}.tool-name{font-size:21px}}
+/* Dark mode: semantic game colors remain distinct, with readable foregrounds. */
+:root[data-theme=dark]{color-scheme:dark;color:#e5edf4;background:#101b25;--dark-panel:#182936;--dark-border:#415665;--dark-muted:#afc2d0;--dark-ink:#e4edf5;--dark-coral:#ff9388;--dark-button:#315873;--dark-focus:#ffcf69}
+[data-theme=dark] .game-main{--navy:var(--dark-ink);--coral:var(--dark-coral);--mint:#244b41}
+[data-theme=dark] .footer{background:var(--dark-panel);border-color:var(--dark-border);color:var(--dark-muted)}
+[data-theme=dark] .footer-links span,[data-theme=dark] .hint,[data-theme=dark] .stat span,[data-theme=dark] .equals,[data-theme=dark] .gate-name,[data-theme=dark] .feedback{color:var(--dark-muted)}
+[data-theme=dark] .board-frame,[data-theme=dark] .prompt{background:var(--dark-panel);border-color:var(--dark-border)}
+[data-theme=dark] .board-intro{background:var(--dark-panel);color:#839eae}
+[data-theme=dark] .cell{background:#243846;color:var(--dark-ink);border-color:#526a79;box-shadow:none}
+[data-theme=dark] .cell.gate{background:#29453f}
+[data-theme=dark] .cell.seed{background:#544629;color:#fff0c2}
+[data-theme=dark] .cell.correct{background:var(--mint);color:#b9f1d9}
+[data-theme=dark] .cell.pending{background:#4a4028;border-color:#c2a45d;color:#ffe5a0}
+[data-theme=dark] .cell.wrong,[data-theme=dark] .prompt-output.wrong{background:#512f35;color:var(--dark-coral);border-color:var(--dark-coral)}
+[data-theme=dark] .operand{background:#263d4d}
+[data-theme=dark] .prompt-output{background:#4a4028;color:#ffe5a0}
+[data-theme=dark] .prompt-output.correct{background:var(--mint);color:#b9f1d9}
+[data-theme=dark] .feedback.error{color:var(--dark-coral)}
+[data-theme=dark] .key,[data-theme=dark] .primary-action,[data-theme=dark] #analyticsManage{background:var(--dark-button);border-color:#537b95;color:#fff}
+[data-theme=dark] .key:not(:disabled):active{background:#456e87}
+[data-theme=dark] .key:disabled{background:#253744;color:#829aaa;border-color:#405563}
+[data-theme=dark] .secondary-action,[data-theme=dark] .sound{background:transparent;color:var(--dark-ink);border-color:#668090}
+[data-theme=dark] :focus-visible{outline-color:var(--dark-focus)}
+/* Appearance only: analytics consent behavior and module are unchanged. */
+[data-theme=dark] .bf-consent-backdrop{background:#070e17b8}
+[data-theme=dark] .bf-consent{background:var(--dark-panel);color:var(--dark-ink);border:1px solid var(--dark-border)}
+[data-theme=dark] .bf-consent a{color:#a8d5ff}
+[data-theme=dark] .bf-consent-actions .bf-primary{background:var(--dark-button);border-color:#537b95;color:#fff}
+[data-theme=dark] .bf-consent-actions .bf-secondary{background:var(--dark-panel);border-color:#668090;color:var(--dark-ink)}
+
+[data-theme=dark] .logic-dialog{background:var(--dark-panel);color:var(--dark-ink);border-color:var(--dark-border)}
+[data-theme=dark] .logic-dialog::backdrop{background:#070e17b8}
+[data-theme=dark] #logic-note{color:var(--dark-muted)}
+[data-theme=dark] .logic-table th,[data-theme=dark] .logic-table td{border-color:var(--dark-border)}
+[data-theme=dark] .logic-table thead th{background:#29453f}
+[data-theme=dark] .logic-table tbody th{background:#263d4d}
+[data-theme=dark] .info-button,[data-theme=dark] .logic-close{color:var(--dark-ink);border-color:#668090}
