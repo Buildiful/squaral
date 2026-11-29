@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173954">
+  <meta name="description" content="Grow a spiral of squares by solving logic gates.">
+  <title>Squaral by Buildiful®</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/buildiful-analytics.js"
+    data-measurement-id="G-TG14RBXLTF"
+    data-tool-name="Squaral"
+    data-privacy-url="./privacy.html"
+    data-events="round_start,round_complete"></script>
+  <link rel="stylesheet" href="./game.css">
+  <script type="module" src="./js/game.mjs"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website">
+          <img src="./assets/buildiful-logo-white.png" alt="Buildiful®">
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="tool-name" href="https://buildiful.github.io/squaral/" aria-current="page">Squaral</a>
+      </div>
+    </header>
+    <main class="main game-main" aria-label="Squaral game">
+      <div class="scorebar">
+        <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+        <div class="stat timer-stat"><span>Time</span><strong id="timer" role="timer">01:00.00</strong></div>
+        <div class="stat"><span>Squares</span><strong id="score">0</strong></div>
+      </div>
+      <div class="game-layout">
+        <section class="board-frame" aria-label="Spiral board">
+          <div id="viewport" class="viewport" tabindex="0" aria-label="Scrollable square spiral">
+            <div id="board" class="board" role="img" aria-label="Empty spiral"></div>
+          </div>
+          <div class="board-intro" id="intro" aria-hidden="true">
+            <svg viewBox="0 0 114 114" fill="none"><path d="M57 57h12v12H45V45h36v36H33V33h60v60H21V21h72" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57" cy="57" r="3.8" fill="currentColor"/><path d="m86 14 7 7-7 7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </section>
+        <section class="controls" aria-label="Game controls">
+          <div class="prompt" id="prompt" aria-label="Current question">
+            <div class="equation" id="equation" aria-hidden="true">
+              <span class="operand" id="input-a">–</span><span class="operand" id="input-b">–</span>
+              <span class="prompt-gate" id="prompt-gate">–</span><span class="equals">=</span><span class="prompt-output" id="prompt-output">?</span>
+            </div>
+            <div class="gate-name" id="gate-name" aria-hidden="true">&nbsp;</div>
+            <p class="feedback" id="feedback" aria-hidden="true">Ready?</p>
+            <span class="sr-only" id="live" role="status" aria-live="polite">Ready?</span>
+          </div>
+          <div class="keypad" aria-label="Answer keypad">
+            <button class="key" id="key0" type="button" disabled aria-label="Answer 0">0</button>
+            <button class="key" id="key1" type="button" disabled aria-label="Answer 1">1</button>
+          </div>
+          <div class="round-actions" id="round-actions">
+            <button class="primary-action" id="start" type="button">Start</button>
+            <button class="secondary-action" id="retry" type="button" hidden>Retry</button>
+          </div>
+          <div class="control-bottom"><button class="sound" id="sound" type="button" aria-pressed="true">Sound on</button></div>
+          <noscript>Enable JavaScript to play.</noscript>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://buildiful.github.io/">More Tools</a>
+          <a href="./privacy.html">Privacy</a>
+          <span>v1.0.0</span>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <div id="analyticsConsentRoot"></div>
+</body>
+</html>
