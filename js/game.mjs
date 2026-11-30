@@ -12,6 +12,18 @@ ui.sound.addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem
 function track(event){window.BuildifulAnalytics?.track(event);}
 function announce(message=''){ui.live.textContent=message;}
 function lock(locked){ui.keys.forEach(key=>{key.disabled=locked;});}
+function highlightDigit(value){ui.keys.forEach((key,i)=>key.classList.toggle('last-entered',i===value));}
+// Reserve only the board and keypad during active play. Secondary controls
+// remain accessible below the fold; on the welcome screen, allow for Start.
+const layout=document.querySelector('.game-layout'), keypad=document.querySelector('.keypad'), controls=document.querySelector('.controls'), stacked=window.matchMedia('(max-width:760px)');
+function fitBoard(){
+  const top=layout.getBoundingClientRect().top+window.scrollY;
+  const gap=parseFloat(getComputedStyle(layout).rowGap)||0;
+  const reserve=stacked.matches?gap+(phase==='idle'?controls.offsetHeight:keypad.offsetHeight):0;
+  const available=Math.max(120,Math.floor(window.innerHeight-top-reserve-14));
+  layout.style.setProperty('--board-limit',`${available}px`);
+}
+
 function refreshScore(){ui.score.textContent=String(score);ui.board.setAttribute('aria-label',`${score} filled squares, ${solved} solved gates`);}
 function refreshClock(ms){const value=formatTime(ms);if(ui.timer.textContent!==value)ui.timer.textContent=value;ui.timer.classList.toggle('urgent',ms<=5000);}
 function timeLeft(){return Math.max(0,deadline-performance.now());}
@@ -31,15 +43,20 @@ function follow(pos){const v=ui.viewport,m=cellSize*.5, ox=ui.board.offsetLeft,o
 }
 function addCell(value,type,pos){expandIfNeeded(pos);const el=document.createElement('div');el.className=`cell ${type}`;el.dataset.x=pos.x;el.dataset.y=pos.y;el.dataset.direction=pos.direction;el.dataset.type=type;el.setAttribute('aria-hidden','true');if(type==='gate'){el.innerHTML=gateMarkup(value);el.firstElementChild.style.transform=`rotate(${pos.direction*90}deg)`;el.title=value;}else if(value!==null)el.textContent=value;positionCell(el);ui.board.append(el);lastPosition=pos;bounds.minX=Math.min(bounds.minX,pos.x);bounds.maxX=Math.max(bounds.maxX,pos.x);bounds.minY=Math.min(bounds.minY,pos.y);bounds.maxY=Math.max(bounds.maxY,pos.y);follow(pos);if(value!==null){score++;refreshScore();}return el;}
 function nextQuestion(){if(!inTime())return;phase='revealing';lock(true);announce('');b=randomBit();gate=randomGate(level);schedule(()=>{addCell(b,'input',path.next());schedule(()=>{addCell(gate,'gate',path.next());schedule(()=>{outputCell=addCell(null,'pending',path.next());phase='answer';lock(false);announce(`${a} ${gate} ${b} — choose 0 or 1.`);});});});}
-function begin(nextLevel){clearTimeout(task);cancelAnimationFrame(frame);generation++;level=nextLevel;score=0;solved=0;phase='revealing';path=spiral();outputCell=undefined;bounds={minX:0,maxX:0,minY:0,maxY:0};radius=10;cellSize=parseFloat(getComputedStyle(ui.board).getPropertyValue('--cell'))||32;ui.board.replaceChildren();ui.intro.hidden=true;setBoardSize();centerBoard();ui.level.textContent=level;refreshScore();ui.actions.hidden=true;ui.retry.hidden=true;lock(true);unlockAudio();deadline=performance.now()+ROUND_MS;refreshClock(ROUND_MS);a=randomBit();addCell(a,'seed',path.current());sound('start');track('round_start');nextQuestion();frame=requestAnimationFrame(tick);}
-function answer(value){if(logicDialog.open||phase!=='answer'||!inTime())return;lock(true);if(value===evaluate(gate,a,b)){outputCell.textContent=value;outputCell.classList.remove('pending');outputCell.classList.add('correct');outputCell.dataset.type='output';score++;solved++;refreshScore();sound('correct');a=value;phase='revealing';schedule(nextQuestion,REVEAL_MS);}else{phase='penalty';outputCell.textContent=value;outputCell.classList.add('wrong');announce('Try again');sound('wrong');schedule(()=>{outputCell.textContent='';outputCell.classList.remove('wrong');phase='answer';lock(false);announce(`${a} ${gate} ${b} — choose 0 or 1.`);},PENALTY_MS);}}
-function finish(){if(phase==='finished')return;phase='finished';generation++;clearTimeout(task);cancelAnimationFrame(frame);refreshClock(0);lock(true);if(outputCell?.classList.contains('wrong')){outputCell.textContent='';outputCell.classList.remove('wrong');}announce('Time’s up!');ui.start.textContent='Next level';ui.actions.hidden=false;ui.retry.hidden=false;sound('finish');track('round_complete');}
+function begin(nextLevel){clearTimeout(task);cancelAnimationFrame(frame);generation++;level=nextLevel;score=0;solved=0;phase='revealing';path=spiral();outputCell=undefined;bounds={minX:0,maxX:0,minY:0,maxY:0};radius=10;cellSize=parseFloat(getComputedStyle(ui.board).getPropertyValue('--cell'))||32;ui.board.replaceChildren();ui.intro.hidden=true;setBoardSize();centerBoard();ui.level.textContent=level;refreshScore();ui.actions.hidden=true;ui.retry.hidden=true;highlightDigit(null);fitBoard();window.scrollTo({top:0,behavior:'instant'});centerBoard();lock(true);unlockAudio();deadline=performance.now()+ROUND_MS;refreshClock(ROUND_MS);a=randomBit();addCell(a,'seed',path.current());sound('start');track('round_start');nextQuestion();frame=requestAnimationFrame(tick);}
+function answer(value){if(logicDialog.open||phase!=='answer'||!inTime())return;highlightDigit(value);lock(true);if(value===evaluate(gate,a,b)){outputCell.textContent=value;outputCell.classList.remove('pending');outputCell.classList.add('correct');outputCell.dataset.type='output';score++;solved++;refreshScore();sound('correct');a=value;phase='revealing';schedule(nextQuestion,REVEAL_MS);}else{phase='penalty';outputCell.textContent=value;outputCell.classList.add('wrong');announce('Try again');sound('wrong');schedule(()=>{outputCell.textContent='';outputCell.classList.remove('wrong');phase='answer';lock(false);announce(`${a} ${gate} ${b} — choose 0 or 1.`);},PENALTY_MS);}}
+function finish(){if(phase==='finished')return;phase='finished';generation++;clearTimeout(task);cancelAnimationFrame(frame);refreshClock(0);lock(true);if(outputCell?.classList.contains('wrong')){outputCell.textContent='';outputCell.classList.remove('wrong');}announce('Time’s up!');ui.start.textContent='Next level';ui.actions.hidden=false;ui.retry.hidden=false;follow(lastPosition);sound('finish');track('round_complete');}
 ui.keys.forEach((key,i)=>key.addEventListener('click',()=>{unlockAudio();answer(i);}));
 ui.start.addEventListener('click',()=>begin(phase==='finished'?level+1:level));ui.retry.addEventListener('click',()=>begin(level));
 document.addEventListener('keydown',e=>{if(logicDialog.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!['0','1'].includes(e.key)||document.querySelector('.bf-consent-backdrop')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(['answer','penalty','revealing'].includes(phase)){e.preventDefault();unlockAudio();answer(Number(e.key));}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&['revealing','answer','penalty'].includes(phase)&&timeLeft()<=0)finish();});
-window.addEventListener('resize',()=>{if(phase==='idle')centerBoard();else follow(lastPosition);});
-setBoardSize();centerBoard();
+function realignBoard(){if(phase==='idle')centerBoard();else follow(lastPosition);}
+function resizeBoard(){fitBoard();realignBoard();}
+window.addEventListener('resize',resizeBoard);
+const layoutObserver=new ResizeObserver(resizeBoard);
+layoutObserver.observe(document.querySelector('.header'));layoutObserver.observe(document.querySelector('.scorebar'));layoutObserver.observe(keypad);
+const viewportObserver=new ResizeObserver(realignBoard);viewportObserver.observe(ui.viewport);
+setBoardSize();resizeBoard();
 
 // Reference only: no pause, score change or additional analytics.
 const logicDialog=$('logic-dialog'), logicInfo=$('logic-info');

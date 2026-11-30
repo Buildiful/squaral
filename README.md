@@ -1,6 +1,6 @@
 # Squaral
 
-An original logic puzzle game by Buildiful®. Grow a clockwise spiral of squares by choosing the correct binary outputs directly from the spiral board. Play with the keyboard or on-screen keypad. Switch between light and dark mode using the header button. Your appearance preference stays on your device. Use the i button to view logic gate truth tables; the countdown continues while the reference is open.
+An original logic puzzle game by Buildiful®. Grow a clockwise spiral of squares by choosing the correct binary outputs directly from the spiral board. Play with the keyboard or on-screen keypad. The board expands to use available screen space, and the last submitted digit stays highlighted until the next answer or round. Switch between light and dark mode using the header button. Your appearance preference stays on your device. Use the i button to view logic gate truth tables; the countdown continues while the reference is open.
 
 **Play:** https://buildiful.github.io/squaral/
 

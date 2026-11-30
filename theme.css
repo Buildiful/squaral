@@ -40,3 +40,5 @@
 [data-theme=dark] .logic-table thead th{background:#29453f}
 [data-theme=dark] .logic-table tbody th{background:#263d4d}
 [data-theme=dark] .info-button,[data-theme=dark] .logic-close{color:var(--dark-ink);border-color:#668090}
+
+[data-theme=dark] .key.last-entered,[data-theme=dark] .key.last-entered:disabled,[data-theme=dark] .key.last-entered:not(:disabled):active{background:#ffe09a;color:#173954;border-color:#e8ba5a;opacity:1}
