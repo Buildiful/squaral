@@ -22,8 +22,7 @@
 [data-theme=dark] .cell.pending{background:#4a4028;border-color:#c2a45d;color:#ffe5a0}
 [data-theme=dark] .cell.wrong{background:#512f35;color:var(--dark-coral);border-color:var(--dark-coral)}
 [data-theme=dark] .key,[data-theme=dark] .primary-action,[data-theme=dark] #analyticsManage{background:var(--dark-button);border-color:#537b95;color:#fff}
-[data-theme=dark] .key:not(:disabled):active{background:#456e87}
-[data-theme=dark] .key:disabled{background:#253744;color:#829aaa;border-color:#405563}
+[data-theme=dark] .keypad:not(.round-active) .key:disabled{background:#253744;color:#829aaa;border-color:#405563}
 [data-theme=dark] .secondary-action,[data-theme=dark] .sound{background:transparent;color:var(--dark-ink);border-color:#668090}
 [data-theme=dark] :focus-visible{outline-color:var(--dark-focus)}
 /* Appearance only: analytics consent behavior and module are unchanged. */
@@ -41,4 +40,4 @@
 [data-theme=dark] .logic-table tbody th{background:#263d4d}
 [data-theme=dark] .info-button,[data-theme=dark] .logic-close{color:var(--dark-ink);border-color:#668090}
 
-[data-theme=dark] .key.last-entered,[data-theme=dark] .key.last-entered:disabled,[data-theme=dark] .key.last-entered:not(:disabled):active{background:#ffe09a;color:#173954;border-color:#e8ba5a;opacity:1}
+[data-theme=dark] .key.last-entered,[data-theme=dark] .keypad:not(.round-active) .key.last-entered:disabled{background:#ffe09a;color:#173954;border-color:#e8ba5a;opacity:1}
